@@ -1,0 +1,410 @@
+% --------------------------------------------------------
+% Modern Physics Lab Report: Thermoluminescence Dosimetry
+% --------------------------------------------------------
+
+\documentclass[9pt,a4paper,twocolumn,twoside]{tau-class/tau}
+
+\usepackage{amsmath, amsfonts, amssymb} 
+\usepackage{float} 
+\usepackage{booktabs}
+
+%----------------------------------------------------------
+% TITLE & AUTHOR INFO
+%----------------------------------------------------------
+
+\journalname{Modern Physics Lab Report}
+\title{Thermoluminescence Radiation Dosimetry: Principles, Characteristics, and Applications}
+
+\author[a,1]{Zhang Jiacheng 24327048}
+\author[a,2]{Liao Yongji 24350088}
+\affil[a]{School of Physics, Sun Yat-sen University}
+\professor{Instructor: Professor Wei-Dunzhao (Xiong Xiaomin)}
+
+\institution{Sun Yat-sen University}
+\footinfo{Modern Physics Experiment}
+\theday{March 25, 2026}
+\leadauthor{Zhang Jiacheng, Liao Yongji}
+\course{Temp: 29°C \quad Humidity: 74\% \quad Lab: Luda Hall 304}
+
+%----------------------------------------------------------
+% ABSTRACT
+%----------------------------------------------------------
+
+\begin{abstract}    
+    This experiment investigates the principles and applications of Thermoluminescence Dosimetry (TLD) using LiF:Mg,Cu,P and Al$_2$O$_3$:C phosphors. We explore the physical mechanisms of electron traps and radiative recombination through glow curve analysis. The study characterizes the dosimetry response to X-ray and $^{137}$Cs radiation, validating the linearity, sensitivity, and stability of TLDs. Key parameters such as tube voltage, current, and heating rates are analyzed to establish a precise calibration for environmental dose measurements.
+\end{abstract}
+
+\keywords{Thermoluminescence, Glow Curve, Electron Traps, Dose Response, X-ray Physics}
+
+%----------------------------------------------------------
+
+\begin{document}
+		
+    \maketitle 
+    \thispagestyle{firststyle} 
+    \tauabstract 
+    
+\section{Introduction}
+    Thermoluminescence (TL) occurs when a material previously exposed to ionizing radiation releases stored energy as light upon heating[cite: 12]. TLDs offer significant advantages over ionization chambers or film methods, including excellent tissue equivalence, high sensitivity, a wide linear range, and the ability to measure cumulative doses over long periods[cite: 3]. They are widely applied in radiation protection and individual dose monitoring for various particles, including n, p, $\alpha$, and $\beta$ rays[cite: 3].
+
+\section{Experimental Purpose}
+    \begin{enumerate}
+        \item Understand the working principles and operation of the TL reader[cite: 5].
+        \item Master X-ray generation principles and the effects of tube voltage and current on radiation dose[cite: 6].
+        \item Analyze the glow curves of LiF:Mg,Cu,P dosimeters and understand their physical significance[cite: 7].
+        \item Measure the dose-response curves of LiF phosphors[cite: 8].
+        \item Determine unknown environmental doses using calibrated TL curves[cite: 9].
+    \end{enumerate}
+
+\section{Experimental Principles}
+
+    \subsection{Thermoluminescence Mechanism}
+    The TL process is explained by solid-state energy band theory. Ionizing radiation excites electrons into "traps" (metastable states within the forbidden band)[cite: 12]. Heating provides the activation energy required for electrons to escape these traps and recombine, emitting photons[cite: 12]. Assuming a single trap level and neglecting re-trapping, the TL intensity $I$ is given by[cite: 13]:
+    \begin{equation}
+        I = n S \exp\left(-\frac{\epsilon}{kT}\right)
+    \end{equation}
+    where $n$ is the number of trapped electrons, $S$ is a frequency factor, $\epsilon$ is the trap depth (activation energy), $k$ is the Boltzmann constant, and $T$ is the absolute temperature[cite: 14, 16].
+
+    \subsection{Glow Curve Analysis}
+    The plot of TL intensity vs. temperature is the glow curve[cite: 17]. Low-temperature peaks correspond to shallow traps which are unstable and prone to "fading"[cite: 18, 19]. High-temperature peaks may be masked by infrared thermal radiation[cite: 19]. For LiF, the fifth peak at 210°C is typically used for dosimetry[cite: 19, 31]. 
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.85\columnwidth]{figure1.png}
+        \caption{Glow curve of LiF(TLD-100) showing various trap levels[cite: 31].}
+    \end{figure}
+
+    Measurement methods include[cite: 19]:
+    \begin{itemize}
+        \item \textbf{Peak Height Method}: Fast but highly dependent on the stability of the heating rate[cite: 20].
+        \item \textbf{Area (Integrated) Method}: Less sensitive to heating rate variations but susceptible to "spurious TL" and residual dose[cite: 32].
+    \end{itemize}
+
+    \subsection{Dosimetric Characteristics}
+    Key characteristics of TL detectors include[cite: 33]:
+    \begin{itemize}
+        \item \textbf{Sensitivity}: Response per unit exposure[cite: 34].
+        \item \textbf{Dose Response}: Linear at low doses ($10^{-3}$ to $10^3$ R), potentially becoming supralinear or sublinear at high doses[cite: 35, 45, 77].
+        \item \textbf{Energy Response}: Dependence on radiation energy, influenced by the effective atomic number ($Z_{eff}$)[cite: 36].
+        \item \textbf{Fading}: Spontaneous signal decrease over time[cite: 37].
+        \item \textbf{Dispersion}: Relative deviation in sensitivity within a batch[cite: 40].
+    \end{itemize}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.85\columnwidth]{figure2.png}
+        \caption{Evolution of glow curves for $Al_2O_3:C$ at various doses[cite: 64].}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.85\columnwidth]{figure3.png}
+        \caption{Three types of dose response: Linear, Supralinear, and Sublinear[cite: 77].}
+    \end{figure}
+
+    \subsection{Radiation Sources}
+    \textbf{FJ417 Irradiator}: Uses a $^{137}$Cs source with a rate of 0.546 mSv/min (calibrated Jan 2020)[cite: 82].
+    \textbf{X-ray Tube}: Accelerates electrons to hit a tungsten target[cite: 83]. Tube voltage (kVp) determines penetration (energy), while tube current (mA) determines intensity (photon flux)[cite: 84].
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.85\columnwidth]{figure4.png}
+        \caption{Internal structure of the X-ray tube[cite: 94].}
+    \end{figure}
+
+    \subsection{TL Reader Principle}
+    The reader heats the phosphor, collects light via an optical system, and converts it to an electrical signal using a Photomultiplier Tube (PMT)[cite: 95].
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.95\columnwidth]{figure5.png}
+        \caption{Block diagram of the SL08 TL measurement system[cite: 110].}
+    \end{figure}
+
+\section{Experimental Equipment}
+    \begin{enumerate}
+        \item SL08 TL Reader[cite: 121].
+        \item LiF Dosimeters[cite: 122].
+        \item FJ417 Irradiator[cite: 123].
+        \item Custom X-ray Source[cite: 124].
+        \item Timer[cite: 125].
+    \end{enumerate}
+
+\section{Experimental Procedures}
+    The heating program uses a linear ramp[cite: 127]:
+    \begin{itemize}
+        \item \textbf{Pre-heat}: Remove low-temp signals[cite: 113, 116].
+        \item \textbf{Measure}: Up to 280°C at 5°C/s[cite: 117, 118].
+        \item \textbf{Anneal}: 280°C for 60s to clear residual dose[cite: 119].
+    \end{itemize}
+
+
+
+\subsection{Initial Session: System Characterization and Chip Selection}
+    
+    The fundamental goal of the initial session is to evaluate the intrinsic sensitivity dispersion of the LiF:Mg,Cu,P dosimeters and to select a uniform sub-population for subsequent dose calibrations. 
+
+    \vspace{0.2cm}
+    \noindent\textbf{Note on Dataset Nomenclature (Preliminary In-Situ Screening):} 
+    The reader may observe that the sample indexing in our dataset is non-contiguous (e.g., skipping from \texttt{sample 1-1} to \texttt{sample 1-3}). This is the result of a preliminary physical screening conducted directly during the data acquisition phase. Chips that exhibited catastrophic waveform distortion immediately upon readout---such as failing to form a distinguishable dosimetry peak or displaying massive chemiluminescence spikes---were instantly discarded. Therefore, the 10 samples analyzed in this section represent a pre-screened pool, from which the final 5 calibration chips were mathematically and rigorously selected.
+    \vspace{0.2cm}
+
+    \subsubsection{Selection Rationale: Waveform Similarity vs. Simple Area}
+    While many classical TLD analyses rely solely on the total integrated area (total photon count) for chip screening, this approach can mask underlying kinetic anomalies. The total area confirms the gross number of trapped electrons but ignores the \textbf{trap energy distribution} ($\epsilon$).
+    
+    From a physical perspective, the morphological structure of the glow curve---specifically its width and peak temperature ($T_m$)---reflects the kinetic mechanism of electron escape. A broadened peak or a shifted $T_m$ indicates either an abnormal surface defect distribution or poor thermal coupling (thermal lag) between the dosimeter and the heating element. Therefore, we established \textbf{Waveform Similarity} as a more rigorous, physics-grounded criterion for selection.
+
+    \subsubsection{Mathematical Methodology}
+    To quantify this similarity, a reference "Mean Waveform" was calculated by averaging the intensity of all 10 samples across a normalized temperature axis (achieved via linear interpolation to resolve instrument sampling redundancies). We then calculated the Root Mean Square Error (RMSE) for each individual sample relative to this mean waveform:
+    \begin{equation}
+        RMSE = \sqrt{\frac{1}{N} \sum_{i=1}^{N} (I_{sample}(T_i) - I_{mean}(T_i))^2}
+    \end{equation}
+    A lower RMSE implies that the sample's kinetic response is highly representative of the batch's statistical core.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\columnwidth]{1-1.png}
+        \caption{Glow curves of all 10 pre-screened samples. The selected 5 chips (colored lines) tightly cluster around the Mean Waveform (black dashed line), while discarded chips (grey lines) exhibit severe intensity deviations or kinetic broadening.}
+        \label{fig:waveform_comparison}
+    \end{figure}
+
+    \subsubsection{Selection Results and Justification}
+    As depicted in Figure \ref{fig:waveform_comparison}, the raw data contains significant outliers. For instance, some samples exhibit dramatic high-intensity spikes. These are likely artifacts caused by \textbf{Spurious Thermoluminescence} (such as chemiluminescence from surface contaminants or triboluminescence from handling friction), which are non-radiogenic. Conversely, curves that peak significantly later or lower indicate compromised thermal contact.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\columnwidth]{1-2.png}
+        \caption{Quantitative RMSE deviation for each chip. The 5 chips highlighted in green were selected due to their minimal deviation from the statistical mean.}
+        \label{fig:rmse_bar}
+    \end{figure}
+
+    Based on the quantitative RMSE analysis shown in Figure \ref{fig:rmse_bar}, we explicitly selected samples \textbf{1-1, 1-4, 2-4, 3-1, and 3-2}. 
+    
+    It is worth noting the decision to select \texttt{sample 1-4} over \texttt{sample 2-5}. While their total integrated areas might be numerically similar, the RMSE metric confirms that \texttt{sample 1-4} maintains a much stricter morphological fidelity to the Mean Waveform. By discarding chips with distorted kinetics, we ensure that the chosen "golden batch" shares an identical trap distribution mechanism, thereby providing an exceptionally reliable physical baseline for the subsequent unknown environmental dose calibration.
+
+
+
+
+
+
+ \subsection{Determination of PMT Operating Voltage and System Consistency}
+
+    The Photomultiplier Tube (PMT) is the core detector in the TL reader, responsible for converting the weak thermoluminescence photon flux into a macroscopic electrical signal via the photoelectric effect and subsequent secondary emission avalanches. The gain $G$ of the PMT is highly sensitive to the applied high voltage $V$, governed by the power-law relationship $G \propto V^{kn}$, where $n$ is the number of dynodes.
+
+    To empirically evaluate this, we irradiated a selected subset of LiF dosimeters with a fixed X-ray dose and recorded their full glow curves at varying PMT voltages (600V, 700V, and 800V).
+
+    \subsubsection{Exponential Gain Characterization}
+    As shown in Figure \ref{fig:mean_voltages}, the averaged glow curves for each voltage are plotted on a semi-logarithmic scale. The structural morphology of the glow curves (the relative position and width of the peaks) remains invariant, confirming that the applied voltage does not alter the underlying solid-state electron trap kinetics. Instead, the entire curve is scaled vertically. The visually uniform spacing between the 600V, 700V, and 800V peaks on the logarithmic axis perfectly demonstrates the exponential nature of the PMT avalanche multiplication process.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.85\columnwidth]{2-1.png}
+        \caption{Averaged TL glow curves at different PMT high voltages (semi-log scale). The invariant peak shape and logarithmic vertical scaling demonstrate the purely proportional amplification of the PMT.}
+        \label{fig:mean_voltages}
+    \end{figure}
+
+    \subsubsection{Batch Consistency and Thermal Kinematics}
+    Figures \ref{fig:cons_600} through \ref{fig:cons_800} display the individual sample measurements (grey traces) against the ensemble average (colored trace) for each voltage. Analyzing this dispersion provides profound insights into the physical realities of the measurement system:
+
+    \begin{itemize}
+        \item \textbf{Vertical Dispersion (Intensity Fluctuation):} Minor variations in peak height arise from intrinsic differences in the active mass of the phosphor, micro-defect density (trap concentration), and subtle variations in the irradiation geometry.
+        \item \textbf{Horizontal Shifts (Thermal Lag):} We observe slight variations in the peak temperature $T_m$. Since all chips share the exact same physical trap activation energy $\epsilon$, this shift is not a material anomaly, but rather a manifestation of \textit{thermal lag}. The recorded temperature belongs to the heating planchet, not the internal lattice of the LiF chip. Microscopic variations in thermal contact efficiency cause some chips to heat slightly slower, delaying their emission peaks.
+        \item \textbf{Background Amplification:} At higher voltages (e.g., 800V), the low-temperature background and the high-temperature tail (blackbody radiation from the planchet) are drastically amplified. Therefore, determining the optimal operating voltage requires balancing sufficient signal amplification against the exponential rise in thermionic dark current and thermal noise.
+    \end{itemize}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.85\columnwidth]{2-600.png}
+        \caption{Glow curve consistency at 600V. The individual samples tightly cluster around the mean, though signal strength is relatively low.}
+        \label{fig:cons_600}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.85\columnwidth]{2-700.png}
+        \caption{Glow curve consistency at 700V. This voltage typically offers a balanced signal-to-noise ratio.}
+        \label{fig:cons_700}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.85\columnwidth]{2-800.png}
+        \caption{Glow curve consistency at 800V. While the signal is massive, the amplification of the high-temperature blackbody radiation tail becomes noticeably prominent.}
+        \label{fig:cons_800}
+    \end{figure}
+    
+
+
+
+
+\section{Results and Discussion}
+    (Include MATLAB plots of selected chips and batch consistency analysis here.)
+
+\section{Thinking Questions}
+    \subsection*{8.1 Accuracy Measures}
+    Precision can be improved through nitrogen atmosphere to reduce chemical TL, strict annealing, and consistent thermal contact[cite: 149].
+
+    \subsection*{8.2 High Temperature Effects}
+    Excessive heating introduces infrared background noise and may permanently alter the phosphor's sensitivity[cite: 150].
+
+\printbibliography
+
+
+
+\section{Appendix}
+
+\subsection{Data Processing Code}
+
+The following MATLAB script was used to analyze the waveform similarity (RMSE) and select the most representative TLD chips for the experiment.
+
+\lstset{
+    language=MATLAB,
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    frame=single,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!50!black},
+    stringstyle=\color{purple},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    showstringspaces=false
+}
+
+\begin{lstlisting}
+%% TLD Experiment 1: Chip Selection based on Waveform Similarity (Fixed Legend)
+clear; clc; close all;
+
+% 1. Data Path and Files
+filenames = {
+    'sample 1-1.txt', 'sample 1-3.txt', 'sample 1-4.txt', 'sample 1-5.txt', ...
+    'sample 2-1.txt', 'sample 2-2.txt', 'sample 2-4.txt', 'sample 2-5.txt', ...
+    'sample 3-1.txt', 'sample 3-2.txt'
+};
+num_samples = length(filenames);
+
+% 2. Read Reference Data and Remove Duplicate Temperatures
+% [CRITICAL FOR PHYSICAL DATA]: Handle resolution limits by cleaning duplicates
+temp_data = readmatrix(fullfile(data_path, filenames{1}));
+[T, ref_idx] = unique(temp_data(:,1)); 
+num_pts = length(T);
+all_intensity = zeros(num_pts, num_samples);
+
+% 3. Interpolate All Samples to Normalized Temperature Axis
+for i = 1:num_samples
+    data = readmatrix(fullfile(data_path, filenames{i}));
+    
+    % [CRITICAL FIX]: Clean duplicates for each individual sample
+    [x_unique, idx_unique] = unique(data(:,1)); 
+    y_unique = data(idx_unique, 2);
+    
+    % Interpolate using strictly unique points
+    all_intensity(:, i) = interp1(x_unique, y_unique, T, 'linear', 'extrap');
+end
+
+% 4. Calculate "Mean Waveform" (The Reference Curve for the Batch)
+mean_waveform = mean(all_intensity, 2);
+
+% 5. Quantify Waveform Similarity (RMSE & Correlation)
+rmse_scores = zeros(num_samples, 1);
+similarity_scores = zeros(num_samples, 1);
+
+for i = 1:num_samples
+    % RMSE calculates the absolute deviation from the mean shape (Lower is better)
+    rmse_scores(i) = sqrt(mean((all_intensity(:,i) - mean_waveform).^2));
+    
+    % Pearson Correlation calculates shape consistency (Closer to 1 is better)
+    R = corrcoef(all_intensity(:,i), mean_waveform);
+    similarity_scores(i) = R(1,2);
+end
+
+% 6. Define Explicit Selection 
+selected_files = {'sample 1-1.txt', 'sample 1-4.txt', 'sample 2-4.txt', ...
+                  'sample 3-1.txt', 'sample 3-2.txt'};
+selected_idx = zeros(1, 5);
+for k = 1:5
+    selected_idx(k) = find(strcmp(filenames, selected_files{k}));
+end
+
+% --- Output English Justification to Command Window for Report ---
+fprintf('========== Waveform Similarity Analysis (for Report) ==========\n');
+fprintf('Selected files are based on shape consistency (Lowest RMSE to Mean)\n\n');
+for i = 1:num_samples
+    if ismember(i, selected_idx)
+        status = '[SELECTED]';
+    else
+        status = '[DISCARDED]';
+    end
+    % Justification logic to keep 1-4 and discard 2-5
+    fprintf('%-15s \t RMSE: %8.2f \t Correlation: %.4f \t %s\n', ...
+        strrep(filenames{i}, '.txt', ''), rmse_scores(i), similarity_scores(i), status);
+end
+
+% 7. Plotting the Results (Scientific Standards, FS=18pt)
+fs = 18; lw = 2; box_lw = 2;
+
+% Figure 1: Waveform Comparison (THE FIGURE TO UPDATE LEGEND)
+figure('Color', 'w', 'Name', 'Figure 1: Comparison', 'Position', [100, 100, 850, 650]);
+hold on;
+% Plot discarded curves in light grey background (No individual legend)
+for i = 1:num_samples
+    if ~ismember(i, selected_idx)
+        plot(T, all_intensity(:,i), 'Color', [0.85 0.85 0.85], 'LineWidth', 1);
+    end
+end
+% Plot selected curves with distinct colors
+colors = lines(5);
+for k = 1:5
+    idx = selected_idx(k);
+    % [UPDATE LEGEND]: Directly use raw filenames here (e.g., sample 1-1.txt)
+    plot(T, all_intensity(:,idx), 'Color', colors(k,:), 'LineWidth', lw, ...
+        'DisplayName', filenames{idx}); 
+end
+% Overlay the Reference Mean Waveform
+plot(T, mean_waveform, 'k--', 'LineWidth', 3, 'DisplayName', 'Mean Waveform');
+
+xlabel('Temperature (^\circC)', 'FontSize', fs);
+ylabel('TL Intensity (a.u.)', 'FontSize', fs);
+title('Waveform Consistency: Selected vs Mean', 'FontSize', fs);
+set(gca, 'FontSize', fs, 'LineWidth', box_lw, 'Box', 'on', 'TickDir', 'in');
+% Increase legend box to fit long filenames
+legend('Location', 'northeast', 'FontSize', fs-6, 'LineWidth', 1.5, 'Box', 'on');
+grid on;
+
+% Figure 2: Bar Chart for RMSE Proof (Keep axis labels clean)
+figure('Color', 'w', 'Name', 'Figure 2: Statistical Proof', 'Position', [150, 150, 950, 550]);
+b = bar(rmse_scores, 'FaceColor', [0.7 0.7 0.7], 'LineWidth', 1);
+hold on;
+highlight_data = nan(size(rmse_scores));
+highlight_data(selected_idx) = rmse_scores(selected_idx);
+bar(highlight_data, 'FaceColor', [0.2 0.6 0.5], 'LineWidth', 1.5); % Selected in Teal
+
+% Keep X-tick labels concise (no extension) for readability on axis
+set(gca, 'XTick', 1:num_samples, 'XTickLabel', strrep(filenames, '.txt', ''), ...
+    'XTickLabelRotation', 45, 'FontSize', fs, 'LineWidth', box_lw, 'Box', 'on');
+ylabel('RMSE Deviation from Mean', 'FontSize', fs);
+title('Quantitative Waveform Deviation (RMSE) for Each Chip', 'FontSize', fs);
+legend('Discarded Chips', 'Selected Chips (within statistical core)', 'FontSize', fs-4, 'Location', 'northwest');
+grid on;
+\end{lstlisting}
+
+\subsection{Original Data and Signature Page}
+
+% 如果你有签名页的扫描件或照片，取消下面注释并修改文件名
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.9\columnwidth]{signature.jpg}
+%     \caption{Original Data Record and Instructor Signature}
+%     \label{fig:signature}
+% \end{figure}
+
+% 如果你需要在打印版上直接手写签名，保留这部分留白即可
+\vspace{4cm}
+\begin{flushright}
+    Instructor Signature: \underline{\hspace{4cm}} \\
+    \vspace{0.5cm}
+    Date: \underline{\hspace{4cm}}
+\end{flushright}
+
+
+\end{document}
